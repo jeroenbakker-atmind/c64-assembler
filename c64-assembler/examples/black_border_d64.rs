@@ -37,7 +37,7 @@ fn main() -> AssemblerResult<()> {
     let d64_file = disk
         .create_file(&Petscii::from_str("set black border"), FileType::PRG, Scheme::Linear)
         .unwrap();
-    d64_file.writer().unwrap().write(&program).unwrap();
+    d64_file.writer().unwrap().write_all(&program).unwrap();
 
     // List file entries on disk.
     disk.iter().flatten().for_each(|entry| {

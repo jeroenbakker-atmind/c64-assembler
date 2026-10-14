@@ -119,14 +119,14 @@ fn label_at_end_of_instructions() -> AssemblerResult<()> {
     label_a:
     )))?;
     assert_eq!(1, application.modules.len());
-    assert_eq!(1, application.modules.get(0).unwrap().instructions.instructions.len());
+    assert_eq!(1, application.modules.first().unwrap().instructions.instructions.len());
     if let Operation::Label(label) = &application
         .modules
-        .get(0)
+        .first()
         .unwrap()
         .instructions
         .instructions
-        .get(0)
+        .first()
         .unwrap()
         .operation
     {

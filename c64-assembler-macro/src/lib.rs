@@ -371,11 +371,12 @@ fn build_instructions(input: TokenStream) -> String {
 #[proc_macro]
 pub fn module(input: TokenStream) -> TokenStream {
     //dbg!(input.clone());
-    let mut lines = Vec::<String>::default();
-    lines.push("{".to_string());
-    lines.push("  use c64_assembler::builder::{*};".to_string());
-    lines.push(build_module(input));
-    lines.push("}".to_string());
+    let lines = [
+        "{".to_string(),
+        "  use c64_assembler::builder::{*};".to_string(),
+        build_module(input),
+        "}".to_string(),
+    ];
     //println!("{:#?}", lines.join("\n"));
     lines.join("\n").parse().unwrap()
 }
@@ -383,11 +384,12 @@ pub fn module(input: TokenStream) -> TokenStream {
 #[proc_macro]
 pub fn function(input: TokenStream) -> TokenStream {
     //dbg!(input.clone());
-    let mut lines = Vec::<String>::default();
-    lines.push("{".to_string());
-    lines.push("  use c64_assembler::builder::{*};".to_string());
-    lines.push(build_function(input));
-    lines.push("}".to_string());
+    let lines = [
+        "{".to_string(),
+        "  use c64_assembler::builder::{*};".to_string(),
+        build_function(input),
+        "}".to_string(),
+    ];
     //println!("{:#?}", lines.join("\n"));
     lines.join("\n").parse().unwrap()
 }
@@ -395,11 +397,12 @@ pub fn function(input: TokenStream) -> TokenStream {
 #[proc_macro]
 pub fn instructions(input: TokenStream) -> TokenStream {
     //dbg!(input.clone());
-    let mut lines = Vec::<String>::default();
-    lines.push("{".to_string());
-    lines.push("  use c64_assembler::builder::{*};".to_string());
-    lines.push(build_instructions(input));
-    lines.push("}".to_string());
+    let lines = [
+        "{".to_string(),
+        "  use c64_assembler::builder::{*};".to_string(),
+        build_instructions(input),
+        "}".to_string(),
+    ];
     //println!("{:#?}", lines.join("\n"));
     lines.join("\n").parse().unwrap()
 }

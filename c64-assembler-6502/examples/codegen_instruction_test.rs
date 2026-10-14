@@ -186,7 +186,7 @@ fn main() {
                         );
                         }}
                         ",
-                def.instruction.to_string()
+                def.instruction
             ));
         }
         if def.indexed_indirect != NO_INDIRECT {
@@ -201,7 +201,7 @@ fn main() {
                     );
                 }}
                 ",
-                def.instruction.to_string()
+                def.instruction
             ));
         }
         if def.indirect_indexed != NO_INDIRECT {
@@ -216,7 +216,7 @@ fn main() {
                     );
                 }}
                 ",
-                def.instruction.to_string()
+                def.instruction
             ));
         }
 
