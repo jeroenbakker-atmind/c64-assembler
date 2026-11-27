@@ -23,6 +23,7 @@
 //! ```
 use address_names_exists::validate_address_names_exists;
 use address_names_unique::validate_address_names_unique;
+use relative_addressing::validate_relative_addressing;
 
 use crate::Application;
 
@@ -44,12 +45,15 @@ pub enum Error {
     AddressNameNotUnique(String),
     /// Assembler did take a branch that it could not recover from.
     InternalCompilerError,
+    /// A relative branch target is outside the signed 8-bit offset range.
+    RelativeAddressOutOfRange(String),
 }
 
 impl Validator for Application {
     fn validate(&self) -> AssemblerResult<()> {
         validate_address_names_exists(self)?;
         validate_address_names_unique(self)?;
+        validate_relative_addressing(self)?;
         Ok(())
     }
 }
